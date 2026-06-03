@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIVISTUDIO - Experiência Exclusiva</title>
+    <style>
+        :root {
+            --primary-dark: #0A192F;
+            --primary-blue: #0A58CA;
+            --accent-blue: #00F2FE;
+            --light-bg: #F4F7FA;
+            --dark-bg: #030712;
+            --text-dark: #0F172A;
+            --text-light: #F8FAFC;
+            --card-light: #FFFFFF;
+            --card-dark: #111827;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+        }
+
+        /* Layout Full Screen Otimizado */
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            min-height: 100vh;
+            width: 100vw;
+            display: block;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body.dark-mode {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+        }
+
+        /* Estrutura de Tabela/Bloco para preenchimento de tela cheia sem Flex/Grid no Body */
+        .page-wrapper {
+            width: 100%;
+            min-height: 100vh;
+            display: table;
+            table-layout: fixed;
+        }
+
+        .page-row {
+            display: table-row;
+        }
+
+        /* Coluna da Esquerda: Painel de Marca e Interação Principal */
+        .left-panel {
+            display: table-cell;
+            width: 50%;
+            vertical-align: middle;
+            padding: 60px 5%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(244,247,250,0.8) 100%);
+            border-right: 1px solid rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        body.dark-mode .left-panel {
+            background: linear-gradient(135deg, #070B14 0%, #030712 100%);
+            border-right-color: rgba(255,255,255,0.05);
+        }
+
+        /* Coluna da Direita: Performance, Diferenciais e Fechamento */
+        .right-panel {
+            display: table-cell;
+            width: 50%;
+            vertical-align: middle;
+            padding: 60px 5%;
+            background: rgba(255,255,255,0.4);
+        }
+
+        body.dark-mode .right-panel {
+            background: rgba(17, 24, 39, 0.3);
+        }
+
+        .panel-content {
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        /* Identidade Visual - Logo VIVISTUDIO */
+        .brand-header {
+            margin-bottom: 35px;
+        }
+
+        .logo-text {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            color: var(--primary-dark);
+            text-transform: uppercase;
+        }
+        
+        body.dark-mode .logo-text {
+            color: #FFFFFF;
+        }
+
+        .logo-text span {
+            color: var(--primary-blue);
+        }
+
+        .tagline {
+            font-size: 13px;
+            color: #64748B;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-top: 6px;
+            font-weight: 600;
+        }
+
+        body.dark-mode .tagline {
+            color: #94A3B8;
+        }
+
+        .divider {
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-blue), var(--accent-blue), transparent);
+            margin-top: 15px;
+            width: 120px;
+            border-radius: 2px;
+        }
+
+        /* Tipografia */
+        .headline {
+            font-size: 28px;
+            font-weight: 800;
+            line-height: 1.35;
+            margin-bottom: 25px;
+            color: var(--primary-dark);
+            letter-spacing: -0.5px;
+        }
+
+        body.dark-mode .headline {
+            color: #FFFFFF;
+        }
+
+        .headline span {
+            color: var(--primary-blue);
+        }
+        body.dark-mode .headline span {
+            color: var(--accent-blue);
+        }
+
+        /* Badge de Velocidade */
+        .badge-speed {
+            display: inline-block;
+            background-color: #E2FBEB;
+            color: #10B981;
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 35px;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        body.dark-mode .badge-speed {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: #34D399;
+            border-color: rgba(52, 211, 153, 0.2);
+        }
+
+        /* Botão Interativo Principal */
+        .btn-interactive {
+            display: block;
+            width: 100%;
+            padding: 20px 30px;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-blue) 100%);
+            color: #FFFFFF;
+            border: none;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(10, 88, 202, 0.2);
+            transform: scale(1);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-align: center;
+        }
+
+        .btn-interactive:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(10, 88, 202, 0.35);
+        }
+
+        body.dark-mode .btn-interactive {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--accent-blue) 100%);
+            color: var(--primary-dark);
+            box-shadow: 0 10px 25px rgba(0, 242, 254, 0.25);
+        }
+
+        /* Caixa de Mensagem Revelada */
+        .hidden-message {
+            opacity: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.5s ease-out;
+        }
+
+        .hidden-message.show {
+            opacity: 1;
+            max-height: 250px;
+            margin-top: 25px;
+        }
+
+        .message-box {
+            background-color: #FFFFFF;
+            border-left: 4px solid var(--primary-blue);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        body.dark-mode .message-box {
+            background-color: var(--card-dark);
+            border-left-color: var(--accent-blue);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Cards de Diferenciais */
+        .feature-block {
+            background-color: #FFFFFF;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+
+        body.dark-mode .feature-block {
+            background-color: var(--card-dark);
+            border-color: rgba(255,255,255,0.02);
+        }
+
+        .feature-title-row {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--primary-dark);
+        }
+
+        body.dark-mode .feature-title-row {
+            color: #FFFFFF;
+        }
+
+        .feature-title-row span {
+            margin-right: 10px;
+        }
+
+        .feature-text {
+            font-size: 13px;
+            color: #64748B;
+            line-height: 1.5;
+        }
+
+        body.dark-mode .feature-text {
+            color: #94A3B8;
+        }
+
+        /* Botão do WhatsApp Real */
+        .btn-whatsapp {
+            display: block;
+            width: 100%;
+            padding: 18px 25px;
+            background-color: #25D366;
+            color: #FFFFFF;
+            border-radius: 16px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.15);
+            margin-top: 30px;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #20ba5a;
+            box-shadow: 0 15px 25px rgba(37, 211, 102, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Canvas de Efeitos */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        /* RESPONSIVIDADE COMPLETA MUDANDO ESTRUTURA PARA CELULAR/TABLET */
+        @media (max-width: 1023px) {
+            .page-wrapper {
+                display: block;
+            }
+            .page-row {
+                display: block;
+            }
+            .left-panel, .right-panel {
+                display: block;
+                width: 100%;
+                padding: 40px 24px;
+            }
+            .left-panel {
+                border-right: none;
+                border-bottom: 1px solid rgba(0,0,0,0.05);
+            }
+            body.dark-mode .left-panel {
+                border-bottom-color: rgba(255,255,255,0.05);
+            }
+            .headline {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="page-wrapper">
+        <div class="page-row">
+            
+            <!-- PAINEL ESQUERDO: Identidade e Botão Mágico -->
+            <div class="left-panel">
+                <div class="panel-content">
+                    <div class="brand-header">
+                        <div class="logo-text">VIVI<span>STUDIO</span></div>
+                        <div class="tagline">Tech & Growth</div>
+                        <div class="divider"></div>
+                    </div>
+
+                    <h1 class="headline">Se você veio pelo Reels, parabéns.<br>Esta página carregou em <span>tempo recorde</span>.</h1>
+                    
+                    <div class="badge-speed">🚀 VELOCIDADE MOBILE E PC: 99/100</div>
+
+                    <button class="btn-interactive" id="magic-button">Ativar Modo Alta Conversão</button>
+
+                    <div class="hidden-message" id="hidden-message">
+                        <div class="message-box">
+                            <strong>✨ Sentiu o impacto imediato da experiência?</strong><br>
+                            Ao tocar no botão, você alterou o ambiente, acionou um gatilho de micro-recompensa e experimentou uma transição instantânea de código. É essa engenharia de software aliada ao design premium que prende a atenção do lead e escala seu faturamento.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAINEL DIREITO: Diferenciais Técnicos e CTA Final -->
+            <div class="right-panel">
+                <div class="panel-content">
+                    
+                    <div class="feature-block">
+                        <div class="feature-title-row"><span>📱</span>Design Fluido & Responsivo</div>
+                        <div class="feature-text">Chega de páginas quebradas ou desalinhadas. Um visual imersivo e sob medida seja em telas Gigantes de Desktop ou na palma da mão pelo Celular.</div>
+                    </div>
+
+                    <div class="feature-block">
+                        <div class="feature-title-row"><span>⚡</span>Desenvolvimento Full Stack</div>
+                        <div class="feature-text">Código enxuto sem plugins pesados que destroem sua taxa de conversão. Performance otimizada para o algoritmo de tráfego pago e SEO.</div>
+                    </div>
+
+                    <!-- CTA Final Otimizado direcionando para o seu WhatsApp correto -->
+                    <a href="https://wa.me/5521985192516?text=Oi%20Vivi,%20vi%20sua%20p%C3%A1gina%20secreta%20no%20Instagram%20e%20quero%20um%20projeto%20de%20alta%20convers%C3%A3o%20assim!" class="btn-whatsapp" target="_blank">
+                        Quero uma página com esse impacto ➔
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const magicButton = document.getElementById('magic-button');
+        const body = document.body;
+        const hiddenMessage = document.getElementById('hidden-message');
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let confetti = [];
+        const confettiCount = 140;
+        let animationFrame;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class ConfettiParticle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height - canvas.height;
+                this.size = Math.random() * 7 + 4;
+                this.color = `hsl(${Math.random() * 360}, 85%, 60%)`;
+                this.speedX = Math.random() * 4 - 2;
+                this.speedY = Math.random() * 4 + 4;
+                this.rotation = Math.random() * 360;
+                this.rotationSpeed = Math.random() * 3 - 1.5;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.rotation += this.rotationSpeed;
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation * Math.PI / 180);
+                ctx.fillStyle = this.color;
+                ctx.fillRect(-this.size/2, -this.size/2, this.size, this.size);
+                ctx.restore();
+            }
+        }
+
+        function initConfetti() {
+            confetti = [];
+            for (let i = 0; i < confettiCount; i++) {
+                confetti.push(new ConfettiParticle());
+            }
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            let active = false;
+            confetti.forEach(p => {
+                if (p.y < canvas.height) {
+                    p.update();
+                    p.draw();
+                    active = true;
+                }
+            });
+            if (active) {
+                animationFrame = requestAnimationFrame(animateConfetti);
+            }
+        }
+
+        magicButton.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            hiddenMessage.classList.toggle('show');
+            
+            if(body.classList.contains('dark-mode')) {
+                magicButton.innerText = "Modo Alta Conversão Ativado!";
+                initConfetti();
+                cancelAnimationFrame(animationFrame);
+                animateConfetti();
+            } else {
+                magicButton.innerText = "Ativar Modo Alta Conversão";
+            }
+        });
+    </script>
+</body>
+</html>
